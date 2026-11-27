@@ -1,0 +1,11 @@
+schemaVersion: 1
+id: weekly-review
+name: Weekly Review
+version: 1.0.0
+description: Review the past week and plan the next one.
+author: HusteDev
+license: CC0-1.0
+category: Productivity
+tags: [review, weekly, planning]
+syntax: plain
+kind: note

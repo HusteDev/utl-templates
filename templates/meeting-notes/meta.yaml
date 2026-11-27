@@ -1,0 +1,11 @@
+schemaVersion: 1
+id: meeting-notes
+name: Meeting Notes
+version: 1.0.0
+description: Agenda, notes, decisions and action items for a meeting.
+author: HusteDev
+license: CC0-1.0
+category: Work
+tags: [meeting, work]
+syntax: core
+kind: note

@@ -1,0 +1,11 @@
+schemaVersion: 1
+id: daily-journal
+name: Daily Journal
+version: 1.0.0
+description: A simple daily reflection template.
+author: HusteDev
+license: CC0-1.0
+category: Journaling
+tags: [journal, daily, planning]
+syntax: core
+kind: note

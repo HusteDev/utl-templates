@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UTL template metadata",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "version", "description", "author", "license", "category", "tags", "syntax"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "author": { "type": "string", "pattern": "^[A-Za-z0-9-]+$" },
+    "license": { "type": "string", "enum": ["MIT", "CC0-1.0", "CC-BY-4.0", "Apache-2.0", "BSD-3-Clause", "Unlicense"] },
+    "category": { "type": "string", "minLength": 1 },
+    "tags": { "type": "array", "items": { "type": "string" }, "maxItems": 10 },
+    "syntax": { "enum": ["plain", "core", "templater", "dataview", "quickadd"] },
+    "kind": { "enum": ["note", "folder", "bundle"] },
+    "minAppVersion": { "type": "string" },
+    "platforms": { "type": "array", "items": { "enum": ["desktop", "mobile"] } },
+    "requires": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plugins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": { "id": { "type": "string" }, "minVersion": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scripts": { "type": "boolean" },
+        "network": { "type": "boolean" },
+        "vaultRead": { "type": "boolean" },
+        "vaultWrite": { "type": "boolean" },
+        "exec": { "type": "boolean" }
+      }
+    }
+  }
+}
