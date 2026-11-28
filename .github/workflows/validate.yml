@@ -11,4 +11,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
-      - run: UTL_BASE_URL=https://cdn.jsdelivr.net/gh/${{ github.repository }}@${{ github.sha }} npm run build
+      - run: UTL_BASE_URL=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }} npm run build

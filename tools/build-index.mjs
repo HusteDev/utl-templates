@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Builds dist/index.json from templates/*/meta.yaml.
 // Env: UTL_BASE_URL (file URL prefix incl. pinned commit), UTL_SIGNING_KEY (PEM ed25519 private key, optional).
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, statSync, rmSync } from "node:fs";
 import { createHash, createPrivateKey, sign } from "node:crypto";
-import { join, relative, sep } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { parse } from "yaml";
 import Ajv from "ajv";
 import { scan, combine } from "./vendor/scanner.mjs";
@@ -25,8 +25,10 @@ function walk(dir) {
   });
 }
 
+rmSync(join(root, "dist"), { recursive: true, force: true });
 const templates = [];
 const errors = [];
+const toCopy = [];
 for (const id of readdirSync(join(root, "templates")).sort()) {
   const dir = join(root, "templates", id);
   if (!statSync(dir).isDirectory()) continue;
@@ -42,6 +44,7 @@ for (const id of readdirSync(join(root, "templates")).sort()) {
     if (!isAsset && !rel.endsWith(".md")) { errors.push(`${id}: unsupported file type ${rel}`); continue; }
     const buf = readFileSync(abs);
     if (!isAsset) scans.push(scan(buf.toString("utf8")));
+    toCopy.push([abs, `templates/${id}/${rel}`]);
     files.push({
       path: rel,
       sha256: createHash("sha256").update(buf).digest("hex"),
@@ -85,6 +88,13 @@ for (const id of readdirSync(join(root, "templates")).sort()) {
   }
 }
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+
+// Publish the template files next to the index so file URLs and the index share one host.
+for (const [abs, dest] of toCopy) {
+  const out = join(root, "dist", dest);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, readFileSync(abs));
+}
 
 let revoked = [];
 try { revoked = JSON.parse(readFileSync(join(root, "revoked.json"), "utf8")); } catch { /* none */ }

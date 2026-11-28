@@ -23,7 +23,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Build and sign index
         env:
-          UTL_BASE_URL: https://cdn.jsdelivr.net/gh/${{ github.repository }}@${{ github.sha }}
+          UTL_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           UTL_SIGNING_KEY: ${{ secrets.UTL_SIGNING_KEY }}
         run: |
           if [ -z "$UTL_SIGNING_KEY" ]; then echo "UTL_SIGNING_KEY secret missing"; exit 1; fi
